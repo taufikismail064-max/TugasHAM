@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LKPD Pendidikan Pancasila: Warga Negara yang Bertanggung Jawab</title>
+    <!-- Load Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom scrollbar styling for a cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1f2937; /* Dark gray for track */
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4f46e5; /* Indigo accent for thumb */
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6366f1;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease-in-out;
+        }
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-dark': '#111827',
+                        'card-dark': '#1f2937',
+                        'accent-indigo': '#4f46e5',
+                    }
+                }
+            }
+        }
+
+        // --- JavaScript Logic for Saving/Loading Answers (using localStorage for simple form) ---
+
+        const storageKey = 'lkpd_pancasila_data';
+
+        // Function to load data from localStorage
+        function loadData() {
+            const data = localStorage.getItem(storageKey);
+            if (data) {
+                const answers = JSON.parse(data);
+                for (const key in answers) {
+                    const element = document.getElementById(key);
+                    if (element) {
+                        element.value = answers[key];
+                    }
+                }
+            }
+            console.log("Data LKPD berhasil dimuat.");
+        }
+
+        // Function to save data to localStorage
+        function saveData() {
+            const answerElements = document.querySelectorAll('textarea');
+            const answers = {};
+            answerElements.forEach(el => {
+                answers[el.id] = el.value;
+            });
+
+            const identityElements = document.querySelectorAll('input[type="text"]');
+            identityElements.forEach(el => {
+                answers[el.id] = el.value;
+            });
+
+            localStorage.setItem(storageKey, JSON.stringify(answers));
+            showNotification("Jawaban berhasil disimpan secara otomatis!", "success");
+            console.log("Data LKPD berhasil disimpan.");
+        }
+
+        // Notification function
+        function showNotification(message, type) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `fixed bottom-4 right-4 p-4 rounded-lg shadow-xl text-white z-50 transition-transform duration-300 transform translate-y-0 ${type === 'success' ? 'bg-green-600' : 'bg-red-600'}`;
+            
+            // Hide after 3 seconds
+            setTimeout(() => {
+                notification.classList.add('translate-y-20');
+            }, 3000);
+        }
+
+        // Event listeners for automatic saving on input change
+        document.addEventListener('DOMContentLoaded', () => {
+            loadData();
+            
+            // Auto-save on input or textarea change
+            document.querySelectorAll('input[type="text"], textarea').forEach(el => {
+                el.addEventListener('input', saveData);
+            });
+        });
+
+    </script>
+</head>
+<body class="bg-primary-dark text-gray-100 min-h-screen p-4 sm:p-8">
+
+    <!-- Floating Notification -->
+    <div id="notification" class="fixed bottom-4 right-4 p-4 rounded-lg shadow-xl text-white z-50 transition-transform duration-300 transform translate-y-20"></div>
+
+    <div class="max-w-4xl mx-auto space-y-8">
+        
+        <!-- Header & Title -->
+        <header class="text-center mb-10 p-6 bg-card-dark rounded-xl shadow-2xl border-b-4 border-accent-indigo">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-accent-indigo">LEMBAR KERJA PESERTA DIDIK (LKPD)</h1>
+            <p class="text-lg sm:text-xl mt-2 text-gray-300">Pendidikan Pancasila SMA Kelas X</p>
+            <p class="text-base mt-1 text-gray-400">Bab 4: Menjadi Warga Negara yang Baik | Topik: Hak Asasi Manusia dan Tanggung Jawab</p>
+            <div class="mt-4 text-sm text-gray-500">
+                Alokasi Waktu: 2 × 45 menit
+            </div>
+        </header>
+
+        <!-- A. Identitas Peserta Didik -->
+        <div class="p-6 bg-card-dark rounded-xl shadow-lg border-l-4 border-yellow-500">
+            <h2 class="text-2xl font-semibold mb-4 text-yellow-400 flex items-center">
+                <span class="mr-3">👤</span> A. Identitas Peserta Didik
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="flex flex-col">
+                    <label for="nama" class="mb-1 text-gray-400">Nama</label>
+                    <input type="text" id="nama" class="p-2 rounded-lg bg-gray-700 border border-gray-600 focus:ring-accent-indigo focus:border-accent-indigo" placeholder="Tuliskan nama lengkap Anda" oninput="saveData()">
+                </div>
+                <div class="flex flex-col">
+                    <label for="kelas" class="mb-1 text-gray-400">Kelas</label>
+                    <input type="text" id="kelas" class="p-2 rounded-lg bg-gray-700 border border-gray-600 focus:ring-accent-indigo focus:border-accent-indigo" placeholder="Contoh: X-MIPA 1" oninput="saveData()">
+                </div>
+                <div class="flex flex-col">
+                    <label for="tanggal" class="mb-1 text-gray-400">Tanggal</label>
+                    <input type="text" id="tanggal" class="p-2 rounded-lg bg-gray-700 border border-gray-600 focus:ring-accent-indigo focus:border-accent-indigo" placeholder="Contoh: 16 Oktober 2025" oninput="saveData()">
+                </div>
+            </div>
+        </div>
+        
+        <!-- B & C. CP & Tujuan -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <!-- B. Capaian Pembelajaran (CP) -->
+            <div class="p-6 bg-card-dark rounded-xl shadow-lg border-l-4 border-green-500">
+                <h2 class="text-xl font-semibold mb-3 text-green-400 flex items-center">
+                    <span class="mr-2">🎯</span> B. Capaian Pembelajaran (CP)
+                </h2>
+                <p class="text-sm text-gray-300">Peserta didik mampu menunjukkan perilaku bertanggung jawab sebagai warga negara Indonesia yang menjunjung tinggi nilai-nilai Pancasila, menghormati hak asasi manusia, serta berpartisipasi aktif dalam kehidupan berbangsa dan bernegara.</p>
+            </div>
+            
+            <!-- C. Tujuan Pembelajaran -->
+            <div class="p-6 bg-card-dark rounded-xl shadow-lg border-l-4 border-teal-500">
+                <h2 class="text-xl font-semibold mb-3 text-teal-400 flex items-center">
+                    <span class="mr-2">💡</span> C. Tujuan Pembelajaran
+                </h2>
+                <ul class="list-disc list-inside space-y-1 text-sm text-gray-300">
+                    <li>Menganalisis bentuk dan penyebab pelanggaran tanggung jawab warga negara (C4).</li>
+                    <li>Menilai tindakan pemerintah atau masyarakat dalam menangani kasus pelanggaran (C5).</li>
+                    <li>Menciptakan ide atau kampanye kreatif untuk meningkatkan kesadaran tanggung jawab (C6).</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- D. Materi Singkat & Stimulus Aktual -->
+        <div class="p-6 bg-card-dark rounded-xl shadow-2xl border-4 border-indigo-600">
+            <h2 class="text-2xl font-bold mb-4 text-indigo-400 flex items-center">
+                <span class="mr-3">📰</span> D. Materi Singkat & Stimulus Aktual (KASUS NYATA)
+            </h2>
+            <blockquote class="border-l-4 border-indigo-500 pl-4 py-2 italic text-gray-300 mb-6 bg-gray-800 p-3 rounded-r-lg">
+                "Setiap warga negara memiliki kedudukan yang sama di hadapan hukum dan pemerintahan, serta berkewajiban ikut serta dalam upaya mempertahankan negara dan menaati hukum yang berlaku."
+                <footer class="mt-2 text-sm text-gray-500">— Kutipan Buku Pendidikan Pancasila SMA Kelas X</footer>
+            </blockquote>
+
+            <h3 class="text-xl font-semibold text-red-400 mb-2">Stimulus Aktual: Pelanggaran Tanggung Jawab Digital & Politik</h3>
+            <div class="bg-gray-800 p-4 rounded-lg border border-red-500/50 text-gray-200">
+                <p class="mb-2"><strong>Kasus 1: Apatisme Politik dan Golput</strong></p>
+                
+                <!-- Placeholder Image for Golput/Apathy - Changed to a clickable link/button style -->
+                <div class="mx-auto max-w-sm sm:max-w-md text-center mb-3">
+                    <a href="#" title="Ganti URL gambar stimulus 1" class="block w-full rounded-lg bg-red-600 hover:bg-red-700 p-1 transition-colors duration-200 shadow-lg">
+                        <img src="golput.jpg" 
+                             alt="Ilustrasi Golput" 
+                             class="w-full h-auto rounded-lg border-2 border-red-500 cursor-pointer">
+                        <span class="text-xs text-white block mt-1">KPU mengumumkan untuk tidak melakukan tindakan golput</span>
+                    </a>
+                </div>
+                 <!-- Input Link Berita for Kasus 1 -->
+                <div class="mt-3 mb-3">
+                    <label for="link_berita_golput" class="block text-sm font-medium text-gray-400 mb-1">🔗 Link Berita Pendukung (Opsional)</label>
+                    <input type="text" id="link_berita_golput" class="w-full p-2 rounded-lg bg-gray-700 border border-gray-600 focus:ring-red-500 focus:border-red-500 text-gray-100 text-sm" placeholder="Contoh: https://linkberita.com/golput" oninput="saveData()">
+                </div>
+                <p class="text-sm">Dalam Pemilu, masih banyak warga negara yang memilih <strong>Golput (Golongan Putih)</strong> atau tidak menggunakan hak pilihnya dengan alasan apatis (tidak peduli) terhadap politik. Ini mencerminkan kegagalan dalam menjalankan tanggung jawab konstitusional untuk berpartisipasi.</p>
+                <hr class="my-3 border-gray-700">
+                <p class="mb-2"><strong>Kasus 2: Penyebaran Hoaks dan Ujaran Kebencian</strong></p>
+
+                <!-- Placeholder Image for Hoax/Misinformation - Changed to a clickable link/button style -->
+                <div class="mx-auto max-w-sm sm:max-w-md text-center mb-3">
+                    <a href="#" title="Ganti URL gambar stimulus 2" class="block w-full rounded-lg bg-blue-600 hover:bg-blue-700 p-1 transition-colors duration-200 shadow-lg">
+                        <img src="hoax.jpg" 
+                             alt="Ilustrasi Hoax" 
+                             class="w-full h-auto rounded-lg border-2 border-blue-500 cursor-pointer">
+                        <span class="text-xs text-white block mt-1">Hoax di medsos ancaman buat masyarakat</span>
+                    </a>
+                </div>
+                 <!-- Input Link Berita for Kasus 2 -->
+                <div class="mt-3 mb-3">
+                    <label for="link_berita_golput" class="block text-sm font-medium text-gray-400 mb-1">🔗 Link Berita Pendukung (Opsional)</label>
+                    <input type="text" id="link_berita_golput" class="w-full p-2 rounded-lg bg-gray-700 border border-gray-600 focus:ring-red-500 focus:border-red-500 text-gray-100 text-sm" placeholder="Contoh: https://linkberita.com/golput" oninput="saveData()">
+                </div>
+                <p class="text-sm">Penyebaran hoaks (berita bohong) dan ujaran kebencian di media sosial meningkat, terutama menjelang atau saat isu sensitif muncul. Tindakan ini secara langsung melanggar **Hak Asasi Manusia** orang lain untuk mendapatkan informasi yang benar dan hidup damai tanpa diskriminasi.</p>
+            </div>
+        </div>
+        
+
+        <!-- E. Petunjuk Kegiatan -->
+        <div class="p-6 bg-card-dark rounded-xl shadow-lg border-l-4 border-gray-500">
+            <h2 class="text-xl font-semibold mb-3 text-gray-300 flex items-center">
+                <span class="mr-2">📝</span> E. Petunjuk Kegiatan
+            </h2>
+            <ul class="list-decimal list-inside space-y-1 text-sm text-gray-400">
+                <li>Bacalah lembar kerja berikut dengan cermat.</li>
+                <li>Diskusikan bersama kelompok pertanyaan-pertanyaan berikut.</li>
+                <li>Tuliskan jawaban dengan menggunakan penalaran kritis, argumentatif, dan berdasarkan nilai-nilai Pancasila.</li>
+                <li>Waktu pengerjaan: 2 × 45 menit.</li>
+            </ul>
+        </div>
+
+        <!-- F. Kegiatan Pembelajaran (HOTS C4–C6) -->
+        <section id="kegiatan-pembelajaran" class="space-y-6">
+            <h2 class="text-3xl font-bold text-accent-indigo text-center pt-4">F. Kegiatan Pembelajaran</h2>
+
+            <!-- Kegiatan 1 – Analisis (C4) -->
+            <div class="p-6 bg-card-dark rounded-xl shadow-lg border-l-8 border-purple-500">
+                <h3 class="text-2xl font-bold mb-3 text-purple-400 flex items-center">
+                    <span class="mr-2">🔎</span> Kegiatan 1 – Analisis
+                </h3>
+                <ol class="list-decimal list-inside space-y-3 text-gray-300 mb-4">
+                    <li>Bacalah kembali kasus tentang rendahnya partisipasi pemilih dan penyebaran hoaks menjelang Pemilu. 
+                        Diskusikan bersama teman kelompokmu dengan sudut pandang sebagai warga negara muda yang peduli terhadap masa depan demokrasi Indonesia.</li>
+                    <li>Menurut pendapatmu, mengapa sebagian warga bersikap apatis terhadap pemilu atau mudah percaya pada hoaks? 
+                        Faktor apa yang memengaruhi sikap mereka?</li>
+                    <li>Bayangkan kamu sebagai pemimpin muda di daerahmu. Bagaimana kamu akan menjelaskan kepada teman-teman sebayamu tentang 
+                        dampak sosial dan politik dari perilaku tersebut terhadap kehidupan demokrasi Indonesia?
+                    <li>Apa dampak sosial dan politik dari perilaku tersebut terhadap kehidupan demokrasi di Indonesia?</li>
+                    
+                </ol>
+                <p class="font-bold text-gray-400 mb-2">🖊️ Jawaban:</p>
+                <textarea id="jawaban_kegiatan_1" class="w-full p-3 rounded-lg bg-gray-700 border border-purple-600 focus:ring-purple-500 focus:border-purple-500 text-gray-100" placeholder="Tuliskan analisis kritis Anda mengenai bentuk pelanggaran dan dampaknya di sini..." oninput="saveData()"></textarea>
+            </div>
+
+            <!-- Kegiatan 2 – Evaluasi (C5) -->
+            <div class="p-6 bg-card-dark rounded-xl shadow-lg border-l-8 border-orange-500">
+                <h3 class="text-2xl font-bold mb-3 text-orange-400 flex items-center">
+                    <span class="mr-2">⚖️</span> Kegiatan 2 – Evaluasi 
+                </h3>
+                <ol class="list-decimal list-inside space-y-3 text-gray-300 mb-4">
+                    <li>Bagaimana Anda menilai langkah pemerintah (KPU, Kominfo, Polisi Digital) dan masyarakat (organisasi sipil) dalam menghadapi rendahnya partisipasi pemilih dan penyebaran hoaks?</li>
+                    <li>Menurutmu, apakah langkah yang telah dilakukan pemerintah dan masyarakat dalam menangani rendahnya partisipasi pemilih serta penyebaran hoaks sudah tepat dan efektif? Jelaskan pendapatmu dengan alasan yang logis!</li>
+                    <li>Jika kamu diminta memberi “rapor kewarganegaraan” bagi pemerintah dan masyarakat dalam menjaga tanggung jawab warga negara, nilai apa yang akan kamu berikan (misalnya: sangat baik, cukup, kurang)? Mengapa kamu memberikan penilaian tersebut? </li>
+                    <li>Apakah tindakan-tindakan tersebut sudah mencerminkan semangat tanggung jawab dan penghormatan terhadap HAM? Berikan alasan yang mendukung pandanganmu, serta contoh situasi nyata yang memperkuat pendapatmu.</li>
+                </ol>
+                <p class="font-bold text-gray-400 mb-2">🖊️ Jawaban:</p>
+                <textarea id="jawaban_kegiatan_2" class="w-full p-3 rounded-lg bg-gray-700 border border-orange-600 focus:ring-orange-500 focus:border-orange-500 text-gray-100" placeholder="Lakukan evaluasi terhadap peran pemerintah dan masyarakat di sini..." oninput="saveData()"></textarea>
+            </div>
+
+            <!-- Kegiatan 3 – Kreasi (C6) -->
+            <div class="p-6 bg-card-dark rounded-xl shadow-lg border-l-8 border-pink-500">
+                <h3 class="text-2xl font-bold mb-3 text-pink-400 flex items-center">
+                    <span class="mr-2">🎨</span> Kegiatan 3 – Kreasi 
+                </h3>
+                <p class="text-gray-300 mb-4">Rancanglah ide kampanye sosial atau media kreatif bertema: <strong>“Menjadi Warga Negara Cerdas dan Bertanggung Jawab di Era Digital.”</strong> Silahkan tuang kreativitasmu ke sosial mediamu!</p> Pengumpulan dikirim kedalam bentuk link boleh kedalam bentuk link sosial media (tiktok, instagram, dll), Gdrive!
+                
+                <div class="space-y-3 mb-4 text-gray-300">
+                    <div class="p-3 bg-gray-800 rounded-lg">
+                        <label for="bentuk_kampanye" class="block font-medium text-pink-300">Bentuk Kegiatan Kampanye (Poster, Video Pendek, Slogan, dll.)</label>
+                        <input type="text" id="bentuk_kampanye" class="w-full p-2 mt-1 rounded-lg bg-gray-700 border border-gray-600 focus:ring-pink-500 focus:border-pink-500" placeholder="Upload Link Pengumpulan Kreativitasmu Disini!" oninput="saveData()">
+                    </div>
+                    <div class="p-3 bg-gray-800 rounded-lg">
+                        <label for="pesan_utama" class="block font-medium text-pink-300">Pesan Utama yang Ingin Disampaikan</label>
+                        <input type="text" id="pesan_utama" class="w-full p-2 mt-1 rounded-lg bg-gray-700 border border-gray-600 focus:ring-pink-500 focus:border-pink-500" placeholder="Berikan Hastag terbaikmu sebagai semangat optimisme" oninput="saveData()">
+                    </div>
+                   
+                </div>
+                
+                <p class="font-bold text-gray-400 mb-2">🖊️ Ceritakan Alur Ceritamu Disini:</p>
+                <textarea id="jawaban_kegiatan_3" class="w-full p-3 rounded-lg bg-gray-700 border border-pink-600 focus:ring-pink-500 focus:border-pink-500 text-gray-100" placeholder="Jelaskan detail rancangan ide kreatif Anda di sini (misalnya: alur cerita, visual, target audiens)..." oninput="saveData()"></textarea>
+            </div>
+        </section>
+        
+        <!-- G. Refleksi Diri -->
+        <div class="p-6 bg-card-dark rounded-xl shadow-lg border-t-4 border-b-4 border-blue-500">
+            <h2 class="text-2xl font-bold mb-3 text-blue-400 flex items-center">
+                <span class="mr-3">🧠</span> G. Refleksi Diri
+            </h2>
+            <div class="space-y-4">
+                <p class="text-gray-300">Setelah mempelajari materi ini, bagaimana pandangan Anda tentang hubungan antara tanggung jawab warga negara dan penghormatan terhadap HAM?</p>
+                <textarea id="refleksi_1" class="w-full p-3 rounded-lg bg-gray-700 border border-blue-600 focus:ring-blue-500 focus:border-blue-500 text-gray-100" placeholder="Pandangan saya adalah..." oninput="saveData()"></textarea>
+                
+                <p class="text-gray-300">Sebutkan satu tindakan konkret yang akan Anda lakukan untuk menjadi warga negara yang lebih bertanggung jawab di lingkungan sekolah atau masyarakat!</p>
+                <textarea id="refleksi_2" class="w-full p-3 rounded-lg bg-gray-700 border border-blue-600 focus:ring-blue-500 focus:border-blue-500 text-gray-100" placeholder="Satu tindakan konkret saya adalah..." oninput="saveData()"></textarea>
+            </div>
+        </div>
+
+        <!-- H. Penutup -->
+        <footer class="p-6 bg-card-dark rounded-xl shadow-2xl border-t-4 border-accent-indigo text-center">
+            <h2 class="text-xl font-bold mb-3 text-accent-indigo">H. Penutup</h2>
+            <p class="text-sm text-gray-400">Melalui kegiatan ini, peserta didik diharapkan mampu memahami bahwa menjadi warga negara yang baik bukan hanya soal hak, tetapi juga tanggung jawab untuk menghormati hak orang lain, menjaga ketertiban sosial, dan aktif berkontribusi dalam kehidupan berbangsa yang demokratis dan beradab.</p>
+            <p class="mt-4 text-xs text-gray-600">Jawaban Anda disimpan secara otomatis di browser ini.</p>
+        </footer>
+
+    </div>
+</body>
+</html>
