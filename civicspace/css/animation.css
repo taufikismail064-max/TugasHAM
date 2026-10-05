@@ -1,0 +1,36 @@
+/* =========================================================
+   CIVICSPACE — animation.css
+   Animasi ringan. Semua dimatikan untuk prefers-reduced-motion.
+   ========================================================= */
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes popIn { 0% { opacity: 0; transform: scale(.94); } 100% { opacity: 1; transform: none; } }
+@keyframes popBig { 0% { transform: scale(.2) rotate(-25deg); opacity: 0; } 60% { transform: scale(1.12) rotate(6deg); opacity: 1; } 100% { transform: scale(1) rotate(0); } }
+@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, .5); } 70% { box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); } 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); } }
+@keyframes toastIn { from { opacity: 0; transform: translateY(16px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes toastOut { to { opacity: 0; transform: translateY(10px) scale(.96); } }
+@keyframes xpIn { 0% { opacity: 0; transform: translateY(30px) scale(.7); } 100% { opacity: 1; transform: none; } }
+@keyframes confettiFall { 0% { transform: translateY(0) rotate(0); opacity: 1; } 100% { transform: translateY(105vh) rotate(720deg); opacity: .8; } }
+@keyframes ringIn { from { transform: scale(.7) rotate(-90deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes flashRing { 0% { box-shadow: 0 0 0 0 rgba(245, 179, 1, 0); } 20% { box-shadow: 0 0 0 6px rgba(245, 179, 1, .7); } 100% { box-shadow: 0 0 0 0 rgba(245, 179, 1, 0); } }
+@keyframes wave { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(18deg); } 40% { transform: rotate(-10deg); } 60% { transform: rotate(14deg); } 80% { transform: rotate(-4deg); } }
+@keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
+
+.fade-up { animation: fadeUp .7s cubic-bezier(.2, .8, .2, 1) both; }
+.fade-in { animation: fadeIn .4s ease both; }
+.delay-1 { animation-delay: .15s; }
+.pop-in { animation: popIn .35s cubic-bezier(.2, .8, .2, 1) both; }
+.pop-big { animation: popBig .7s cubic-bezier(.2, .8, .2, 1) both; }
+.ob-hero.wave { display: inline-block; transform-origin: 70% 70%; animation: wave 1.6s ease .2s 2; }
+.user-chip.bump { animation: bump .5s ease; }
+
+/* Muncul saat discroll */
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .55s ease, transform .55s cubic-bezier(.2, .8, .2, 1); transition-delay: var(--d, 0ms); }
+.reveal.visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+}

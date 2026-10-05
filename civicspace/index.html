@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CivicSpace — Interactive PPKn Learning Platform</title>
+  <meta name="description" content="CivicSpace: platform pembelajaran interaktif PPKn untuk SMP dan SMA. Belajar PPKn. Berpikir Kritis. Menjadi Warga Negara Aktif.">
+  <meta name="theme-color" content="#0B1F4B">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animation.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <header id="site-header"></header>
+
+  <main id="main" tabindex="-1">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy fade-up">
+          <p class="eyebrow"><span class="dot-live" aria-hidden="true"></span> Interactive PPKn Learning Platform</p>
+          <h1 class="hero-title">
+            <span class="hero-brand">CIVIC<b>SPACE</b></span>
+            <span class="hero-line">Belajar PPKn.</span>
+            <span class="hero-line">Berpikir Kritis.</span>
+            <span class="hero-line accent">Menjadi Warga Negara Aktif.</span>
+          </h1>
+          <p class="hero-desc">Platform pembelajaran interaktif yang membuat PPKn lebih dekat dengan kehidupan sehari-hari.</p>
+          <div class="hero-actions">
+            <a href="dashboard.html" class="btn btn-primary btn-lg" id="cta-start">Mulai Belajar <span aria-hidden="true">→</span></a>
+            <a href="materi.html" class="btn btn-outline btn-lg">Jelajahi Materi</a>
+          </div>
+          <p class="hero-greet" id="hero-greet" hidden></p>
+          <ul class="hero-stats" id="hero-stats" aria-label="Isi platform"></ul>
+        </div>
+
+        <div class="hero-visual fade-up delay-1" aria-hidden="true">
+          <svg class="hero-svg" viewBox="0 0 520 460" role="presentation" focusable="false">
+            <defs>
+              <linearGradient id="hg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DBEAFE"/><stop offset="1" stop-color="#EEF2FF"/></linearGradient>
+              <linearGradient id="hg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D4ED8"/><stop offset="1" stop-color="#0B1F4B"/></linearGradient>
+              <linearGradient id="hg3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#93C5FD"/><stop offset="1" stop-color="#60A5FA"/></linearGradient>
+            </defs>
+            <circle cx="270" cy="240" r="200" fill="url(#hg1)"/>
+            <!-- peta Indonesia (sederhana) -->
+            <g class="svg-map" fill="url(#hg3)" opacity=".9">
+              <path d="M88 88c10-8 26-4 36 6 8 8 18 20 14 26-5 6-20-2-30-10-10-7-26-14-20-22z"/>
+              <path d="M150 132c22-2 48 0 62 4 4 2 0 7-6 7-18 0-42-2-56-5-6-1-6-6 0-6z"/>
+              <path d="M178 70c14-10 36-8 44 4 6 10-2 24-16 26-16 2-34-4-34-14 0-6 2-12 6-16z"/>
+              <path d="M252 76c6-6 14-4 14 4 0 6-8 8-6 16 2 6 12 4 14 10 2 6-6 8-12 6-8-2-6-12-12-14-8-2-10-14 2-22z"/>
+              <path d="M222 140c6-2 14-2 20 0 4 2 2 6-2 6-6 0-12 0-18-2-4-1-4-3 0-4z M250 142c4-1 9-1 12 0 2 1 1 4-2 4h-10c-3 0-3-3 0-4z"/>
+              <path d="M290 92c4-2 8 0 8 4s-4 6-8 4-4-6 0-8z M304 108c3-1 6 1 6 4s-3 4-6 3-3-6 0-7z"/>
+              <path d="M330 92c18-6 42-4 58 6 10 6 8 18-4 22-14 4-26-2-36 2-10 4-22-2-24-12-2-8 0-14 6-18z"/>
+            </g>
+            <g fill="#1D4ED8"><circle cx="110" cy="100" r="3"/><circle cx="196" cy="84" r="3"/><circle cx="260" cy="96" r="3"/><circle cx="358" cy="104" r="3"/><circle cx="182" cy="138" r="3"/></g>
+            <!-- jaringan digital -->
+            <g stroke="#93C5FD" stroke-width="2" fill="none" opacity=".9">
+              <path d="M410 170 L455 205 L430 250 L470 270"/><path d="M455 205 L490 190"/>
+            </g>
+            <g fill="#2563EB"><circle cx="410" cy="170" r="6"/><circle cx="455" cy="205" r="7"/><circle cx="430" cy="250" r="5"/><circle cx="470" cy="270" r="6"/><circle cx="490" cy="190" r="4"/></g>
+            <!-- meja -->
+            <rect x="120" y="372" width="330" height="14" rx="7" fill="#0B1F4B"/>
+            <!-- buku -->
+            <g transform="translate(130 330)">
+              <rect width="74" height="14" rx="3" fill="#DC2626"/><rect y="14" width="80" height="14" rx="3" fill="#1D4ED8"/><rect x="4" y="28" width="72" height="14" rx="3" fill="#F5B301"/>
+              <rect x="8" y="4" width="40" height="3" rx="1.5" fill="#fff" opacity=".7"/><rect x="10" y="19" width="44" height="3" rx="1.5" fill="#fff" opacity=".7"/>
+            </g>
+            <!-- siswa -->
+            <g>
+              <path d="M300 372c0-60 18-104 62-104s62 44 62 104z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+              <path d="M343 272l19 26 19-26" fill="#E2E8F0"/>
+              <path d="M356 286h12l-6 34z" fill="#B91C1C"/>
+              <rect x="350" y="236" width="24" height="30" rx="10" fill="#F2C29B"/>
+              <circle cx="362" cy="214" r="38" fill="#F6CDA8"/>
+              <path d="M324 210c0-28 18-44 40-44 24 0 38 16 38 38-10-8-24-14-40-14-14 0-28 8-38 20z" fill="#1F2937"/>
+              <circle cx="349" cy="218" r="3.4" fill="#1F2937"/><circle cx="375" cy="218" r="3.4" fill="#1F2937"/>
+              <path d="M352 234c6 5 14 5 20 0" stroke="#9A3412" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <path d="M318 330c-14 12-20 28-12 40" stroke="#F6CDA8" stroke-width="16" fill="none" stroke-linecap="round"/>
+            </g>
+            <!-- laptop -->
+            <g>
+              <path d="M226 372h132l-12-14H238z" fill="#94A3B8"/>
+              <rect x="232" y="276" width="120" height="84" rx="8" fill="url(#hg2)"/>
+              <rect x="242" y="288" width="58" height="8" rx="4" fill="#F5B301"/>
+              <rect x="242" y="304" width="96" height="6" rx="3" fill="#93C5FD"/>
+              <rect x="242" y="316" width="76" height="6" rx="3" fill="#93C5FD"/>
+              <rect x="242" y="332" width="40" height="18" rx="4" fill="#22C55E"/>
+              <path d="M250 341l5 5 9-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="290" y="332" width="48" height="18" rx="4" fill="#fff" opacity=".2"/>
+            </g>
+            <!-- speech bubble -->
+            <g transform="translate(40 200)">
+              <rect width="150" height="64" rx="16" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+              <path d="M110 64l18 18 2-18z" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+              <rect x="108" y="60" width="24" height="6" fill="#FFFFFF"/>
+              <text x="16" y="28" font-family="Poppins, sans-serif" font-size="13" font-weight="600" fill="#0B1F4B">Aku setuju,</text>
+              <text x="16" y="47" font-family="Inter, sans-serif" font-size="12" fill="#475569">karena datanya jelas…</text>
+            </g>
+            <!-- bintang Pancasila -->
+            <g transform="translate(400 70)">
+              <circle r="34" fill="#0B1F4B"/>
+              <path d="M0-20l5.9 12 13.2 1.9-9.6 9.3 2.3 13.1L0 10.2-11.8 16.3l2.3-13.1-9.6-9.3 13.2-1.9z" fill="#F5B301"/>
+            </g>
+          </svg>
+          <div class="float-chip chip-a"><span>🗳️</span> Demokrasi</div>
+          <div class="float-chip chip-b"><span>🌏</span> Bhinneka Tunggal Ika</div>
+          <div class="float-chip chip-c"><span>🏅</span> +100 XP</div>
+          <div class="float-chip chip-d"><span>⚖️</span> HAM &amp; Konstitusi</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FITUR -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Kenapa CivicSpace?</p>
+          <h2>Bukan sekadar membaca materi.</h2>
+          <p class="section-sub">Setiap topik dirancang seperti perjalanan: jelajahi, lihat visualnya, kaitkan dengan kehidupan nyata, berpikir kritis, uji diri, lalu refleksi.</p>
+        </div>
+        <div class="feature-grid">
+          <a class="feature-card reveal" href="materi.html"><span class="f-icon" aria-hidden="true">📚</span><h3>Materi Interaktif</h3><p>37 topik dalam 7 kategori, disusun singkat dengan infografis dan contoh nyata.</p><span class="f-link">Buka Materi →</span></a>
+          <a class="feature-card reveal" href="aktivitas.html#civic-case"><span class="f-icon" aria-hidden="true">🔎</span><h3>Civic Case</h3><p>Studi kasus dekat dengan kehidupanmu: hoaks di grup kelas, politik uang, hingga deepfake.</p><span class="f-link">Coba Kasus →</span></a>
+          <a class="feature-card reveal" href="aktivitas.html#think"><span class="f-icon" aria-hidden="true">🧠</span><h3>Think Like a Citizen</h3><p>Soal HOTS level C4–C6 dengan skor critical thinking dan penilaian alasan.</p><span class="f-link">Asah Nalar →</span></a>
+          <a class="feature-card reveal" href="kuis.html"><span class="f-icon" aria-hidden="true">📝</span><h3>Kuis 5 Tipe</h3><p>Pilihan ganda, benar/salah, menjodohkan, studi kasus, dan HOTS lengkap dengan pembahasan.</p><span class="f-link">Mulai Kuis →</span></a>
+          <a class="feature-card reveal" href="challenge.html"><span class="f-icon" aria-hidden="true">🚩</span><h3>Civic Challenge</h3><p>Tantangan harian untuk mempraktikkan nilai Pancasila di sekolah dan di rumah.</p><span class="f-link">Lihat Challenge →</span></a>
+          <a class="feature-card reveal" href="aktivitas.html#explore"><span class="f-icon" aria-hidden="true">🗺️</span><h3>Explore Indonesia</h3><p>Peta interaktif budaya, bahasa, rumah adat, kesenian, dan kuliner Nusantara.</p><span class="f-link">Jelajahi →</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODE SMP / SMA -->
+    <section class="section section-tint">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Dua Jenjang, Dua Pengalaman</p>
+          <h2>Belajar sesuai tahap berpikirmu</h2>
+          <p class="section-sub">Siswa SMP dan SMA mendapat materi, bahasa, dan aktivitas yang berbeda.</p>
+        </div>
+        <div class="mode-grid">
+          <article class="mode-card mode-card-smp reveal">
+            <div class="mode-top"><span class="mode-emoji" aria-hidden="true">🎒</span><div><h3>Mode SMP</h3><p class="muted">Kelas VII · VIII · IX</p></div></div>
+            <ul class="check-list">
+              <li>Bahasa sederhana dan banyak visual</li>
+              <li>Cerita dan contoh kehidupan sekolah</li>
+              <li>Kuis ringan dan mini game “Tebak Sila”</li>
+              <li>19 materi khusus SMP</li>
+            </ul>
+            <blockquote class="mode-q">“Bagaimana cara menerapkan Pancasila di sekolah?”</blockquote>
+          </article>
+          <article class="mode-card mode-card-sma reveal">
+            <div class="mode-top"><span class="mode-emoji" aria-hidden="true">🎓</span><div><h3>Mode SMA</h3><p class="muted">Kelas X · XI · XII · SMK · MA</p></div></div>
+            <ul class="check-list">
+              <li>Studi kasus dan analisis isu kewarganegaraan</li>
+              <li>HOTS, argumentasi, dan arena debat</li>
+              <li>Simulasi pengambilan keputusan publik</li>
+              <li>18 materi khusus SMA</li>
+            </ul>
+            <blockquote class="mode-q">“Bagaimana seharusnya generasi muda menyikapi penyebaran disinformasi politik menjelang pemilu?”</blockquote>
+          </article>
+        </div>
+        <p class="center mt-4"><button type="button" class="btn btn-outline" id="choose-level">Pilih / Ubah Jenjang</button></p>
+      </div>
+    </section>
+
+    <!-- LEARNING PATH PREVIEW -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Learning Path</p>
+          <h2>Perjalananmu menjadi Civic Leader</h2>
+          <p class="section-sub">Ikuti jalur berurutan atau buka materi mana pun lewat “Lihat Semua Materi”.</p>
+        </div>
+        <ol class="path-preview reveal" id="path-preview"></ol>
+      </div>
+    </section>
+
+    <!-- TENTANG -->
+    <section class="section section-tint" id="tentang">
+      <div class="container about-grid">
+        <div class="reveal">
+          <p class="eyebrow">Tentang</p>
+          <h2>Tentang CivicSpace</h2>
+          <p>CivicSpace adalah prototype platform pembelajaran Pendidikan Pancasila dan Kewarganegaraan (PPKn) untuk siswa SMP dan SMA. Platform ini menggabungkan konsep Learning Management System, aplikasi belajar interaktif, gamifikasi, dan pendidikan kewarganegaraan.</p>
+          <p>Alur belajar setiap materi mengikuti enam langkah: <b>Explore → Visualize → Real Life → Think → Quiz → Reflect</b>. Tujuannya bukan sekadar menghafal, melainkan memahami, menganalisis, dan bertindak sebagai warga negara aktif.</p>
+          <p class="muted">Seluruh data belajar (nama, XP, badge, refleksi) disimpan di perangkatmu sendiri melalui localStorage. Tidak ada data yang dikirim ke server.</p>
+        </div>
+        <div class="about-steps reveal">
+          <div class="step-pill"><b>01</b> Explore</div>
+          <div class="step-pill"><b>02</b> Visualize</div>
+          <div class="step-pill"><b>03</b> Real Life</div>
+          <div class="step-pill"><b>04</b> Think</div>
+          <div class="step-pill"><b>05</b> Quiz</div>
+          <div class="step-pill"><b>06</b> Reflect</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUMBER -->
+    <section class="section" id="sumber">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Sumber Pembelajaran</p>
+          <h2>Rujukan resmi untuk belajar lebih dalam</h2>
+          <p class="section-sub">Konten disusun merujuk pada UUD NRI Tahun 1945, undang-undang terkait, dan lembaga resmi. Selalu periksa teks peraturan terbaru di sumber aslinya.</p>
+        </div>
+        <ul class="source-grid" id="source-list"></ul>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-card reveal">
+          <div>
+            <h2>Siap menjadi warga negara aktif?</h2>
+            <p>Mulai dari satu materi, satu kasus, atau satu challenge hari ini.</p>
+          </div>
+          <a href="dashboard.html" class="btn btn-gold btn-lg" id="cta-bottom">Mulai Belajar →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/icons.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/data-quiz.js"></script>
+  <script src="js/data-activity.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/gamification.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages/home.js"></script>
+</body>
+</html>
